@@ -245,7 +245,7 @@ with `__START_AT` and `__END_AT` columns managed by DLT.
 
 ## Author
 
-Built by [Saimanith](www.linkedin.com/in/saimanith-komuravelli-30203b15b) — Senior Data Engineer with experience
+Built by [Saimanith](https://www.linkedin.com/in/saimanith-komuravelli-30203b15b) — Senior Data Engineer with experience
 building large-scale retail and inventory data platforms on Databricks + Delta Lake.
 
 _This repo is a learning implementation. Not affiliated with Databricks._
