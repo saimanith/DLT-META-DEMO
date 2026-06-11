@@ -1,0 +1,80 @@
+[
+  {
+    "data_flow_id": "1",
+    "data_flow_group": "retail_bronze",
+    "source_system": "kafka",
+    "source_format": "cloudFiles",
+    "source_details": {
+      "path": "dbfs:/dlt-meta-demo/landing/orders",
+      "format": "json",
+      "cloudFiles.format": "json",
+      "cloudFiles.inferColumnTypes": "false",
+      "cloudFiles.schemaLocation": "dbfs:/dlt-meta-demo/schema/orders"
+    },
+    "bronze_database_name": "retail_bronze",
+    "bronze_table_name": "orders_raw",
+    "bronze_table_path": "dbfs:/dlt-meta-demo/tables/bronze/orders_raw",
+    "bronze_reader_options": {
+      "multiLine": "false"
+    },
+    "bronze_data_quality_expectations": {
+      "expect_or_drop": {
+        "valid_payload": "value IS NOT NULL"
+      }
+    },
+    "bronze_partition_columns": [],
+    "bronze_cdc_apply_changes": null
+  },
+  {
+    "data_flow_id": "2",
+    "data_flow_group": "retail_bronze",
+    "source_system": "kafka",
+    "source_format": "cloudFiles",
+    "source_details": {
+      "path": "dbfs:/dlt-meta-demo/landing/customers",
+      "format": "json",
+      "cloudFiles.format": "json",
+      "cloudFiles.inferColumnTypes": "false",
+      "cloudFiles.schemaLocation": "dbfs:/dlt-meta-demo/schema/customers"
+    },
+    "bronze_database_name": "retail_bronze",
+    "bronze_table_name": "customers_raw",
+    "bronze_table_path": "dbfs:/dlt-meta-demo/tables/bronze/customers_raw",
+    "bronze_reader_options": {
+      "multiLine": "false"
+    },
+    "bronze_data_quality_expectations": {
+      "expect_or_drop": {
+        "valid_payload": "value IS NOT NULL"
+      }
+    },
+    "bronze_partition_columns": [],
+    "bronze_cdc_apply_changes": null
+  },
+  {
+    "data_flow_id": "3",
+    "data_flow_group": "retail_bronze",
+    "source_system": "kafka",
+    "source_format": "cloudFiles",
+    "source_details": {
+      "path": "dbfs:/dlt-meta-demo/landing/inventory",
+      "format": "json",
+      "cloudFiles.format": "json",
+      "cloudFiles.inferColumnTypes": "false",
+      "cloudFiles.schemaLocation": "dbfs:/dlt-meta-demo/schema/inventory"
+    },
+    "bronze_database_name": "retail_bronze",
+    "bronze_table_name": "inventory_raw",
+    "bronze_table_path": "dbfs:/dlt-meta-demo/tables/bronze/inventory_raw",
+    "bronze_reader_options": {
+      "multiLine": "false"
+    },
+    "bronze_data_quality_expectations": {
+      "expect_or_drop": {
+        "valid_payload": "value IS NOT NULL"
+      }
+    },
+    "bronze_partition_columns": [],
+    "bronze_cdc_apply_changes": null
+  }
+]

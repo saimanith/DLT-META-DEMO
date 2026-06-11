@@ -1,0 +1,68 @@
+{
+  "bronze_pipeline": {
+    "name": "dlt-meta-demo-bronze",
+    "description": "Generic DLT Meta bronze pipeline — ingests all Kafka-sourced topics via DataflowSpec. No per-topic code.",
+    "target": "retail_bronze",
+    "catalog": "main",
+    "configuration": {
+      "pipeline.group":   "retail_bronze",
+      "pipeline.catalog": "main",
+      "pipeline.schema":  "retail_bronze"
+    },
+    "libraries": [
+      {
+        "notebook": {
+          "path": "/Workspace/dlt-meta-demo/pipelines/bronze_pipeline"
+        }
+      }
+    ],
+    "continuous": false,
+    "development": true,
+    "photon": false,
+    "edition": "ADVANCED",
+    "channel": "CURRENT",
+    "clusters": [
+      {
+        "label": "default",
+        "autoscale": {
+          "min_workers": 1,
+          "max_workers": 3,
+          "mode": "ENHANCED"
+        }
+      }
+    ]
+  },
+  "silver_pipeline": {
+    "name": "dlt-meta-demo-silver",
+    "description": "Generic DLT Meta silver pipeline — schema enforcement, data quality, and SCD logic driven entirely by DataflowSpec.",
+    "target": "retail_silver",
+    "catalog": "main",
+    "configuration": {
+      "pipeline.group":   "retail_silver",
+      "pipeline.catalog": "main",
+      "pipeline.schema":  "retail_silver"
+    },
+    "libraries": [
+      {
+        "notebook": {
+          "path": "/Workspace/dlt-meta-demo/pipelines/silver_pipeline"
+        }
+      }
+    ],
+    "continuous": false,
+    "development": true,
+    "photon": false,
+    "edition": "ADVANCED",
+    "channel": "CURRENT",
+    "clusters": [
+      {
+        "label": "default",
+        "autoscale": {
+          "min_workers": 1,
+          "max_workers": 3,
+          "mode": "ENHANCED"
+        }
+      }
+    ]
+  }
+}

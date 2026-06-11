@@ -1,0 +1,124 @@
+[
+  {
+    "data_flow_id": "1",
+    "data_flow_group": "retail_silver",
+    "source_database_name": "retail_bronze",
+    "source_table_name": "orders_raw",
+    "silver_database_name": "retail_silver",
+    "silver_table_name": "orders_cleansed",
+    "silver_table_path": "dbfs:/dlt-meta-demo/tables/silver/orders_cleansed",
+    "silver_schema_table_name": "retail_silver.orders_cleansed",
+    "silver_partition_columns": ["order_date"],
+    "silver_schema": {
+      "fields": [
+        {"name": "order_id",       "type": "string",    "nullable": false},
+        {"name": "customer_id",    "type": "string",    "nullable": false},
+        {"name": "product_id",     "type": "string",    "nullable": false},
+        {"name": "quantity",       "type": "integer",   "nullable": true},
+        {"name": "unit_price",     "type": "double",    "nullable": true},
+        {"name": "order_status",   "type": "string",    "nullable": true},
+        {"name": "order_date",     "type": "date",      "nullable": true},
+        {"name": "updated_at",     "type": "timestamp", "nullable": true}
+      ]
+    },
+    "silver_data_quality_expectations": {
+      "expect_or_drop": {
+        "valid_order_id":    "order_id IS NOT NULL",
+        "valid_customer_id": "customer_id IS NOT NULL",
+        "positive_quantity": "quantity > 0",
+        "positive_price":    "unit_price > 0"
+      },
+      "expect_or_fail": {
+        "valid_status": "order_status IN ('PLACED','CONFIRMED','SHIPPED','DELIVERED','CANCELLED')"
+      }
+    },
+    "silver_cdc_apply_changes": {
+      "keys":           ["order_id"],
+      "sequence_by":    "updated_at",
+      "scd_type":       "2",
+      "except_columns": ["updated_at"]
+    },
+    "silver_transformation_sql": null,
+    "silver_metadata_columns": [
+      {"name": "_silver_load_ts",  "expression": "current_timestamp()"},
+      {"name": "_source_system",   "expression": "'kafka_orders'"}
+    ]
+  },
+  {
+    "data_flow_id": "2",
+    "data_flow_group": "retail_silver",
+    "source_database_name": "retail_bronze",
+    "source_table_name": "customers_raw",
+    "silver_database_name": "retail_silver",
+    "silver_table_name": "customers_cleansed",
+    "silver_table_path": "dbfs:/dlt-meta-demo/tables/silver/customers_cleansed",
+    "silver_schema_table_name": "retail_silver.customers_cleansed",
+    "silver_partition_columns": [],
+    "silver_schema": {
+      "fields": [
+        {"name": "customer_id",   "type": "string",    "nullable": false},
+        {"name": "first_name",    "type": "string",    "nullable": true},
+        {"name": "last_name",     "type": "string",    "nullable": true},
+        {"name": "email",         "type": "string",    "nullable": true},
+        {"name": "country",       "type": "string",    "nullable": true},
+        {"name": "segment",       "type": "string",    "nullable": true},
+        {"name": "updated_at",    "type": "timestamp", "nullable": true}
+      ]
+    },
+    "silver_data_quality_expectations": {
+      "expect_or_drop": {
+        "valid_customer_id": "customer_id IS NOT NULL",
+        "valid_email":       "email LIKE '%@%.%'"
+      }
+    },
+    "silver_cdc_apply_changes": {
+      "keys":        ["customer_id"],
+      "sequence_by": "updated_at",
+      "scd_type":    "1",
+      "except_columns": ["updated_at"]
+    },
+    "silver_transformation_sql": null,
+    "silver_metadata_columns": [
+      {"name": "_silver_load_ts", "expression": "current_timestamp()"},
+      {"name": "_source_system",  "expression": "'kafka_customers'"}
+    ]
+  },
+  {
+    "data_flow_id": "3",
+    "data_flow_group": "retail_silver",
+    "source_database_name": "retail_bronze",
+    "source_table_name": "inventory_raw",
+    "silver_database_name": "retail_silver",
+    "silver_table_name": "inventory_cleansed",
+    "silver_table_path": "dbfs:/dlt-meta-demo/tables/silver/inventory_cleansed",
+    "silver_schema_table_name": "retail_silver.inventory_cleansed",
+    "silver_partition_columns": ["warehouse_id"],
+    "silver_schema": {
+      "fields": [
+        {"name": "product_id",      "type": "string",    "nullable": false},
+        {"name": "warehouse_id",    "type": "string",    "nullable": false},
+        {"name": "quantity_on_hand","type": "integer",   "nullable": true},
+        {"name": "reorder_level",   "type": "integer",   "nullable": true},
+        {"name": "last_updated",    "type": "timestamp", "nullable": true}
+      ]
+    },
+    "silver_data_quality_expectations": {
+      "expect_or_drop": {
+        "valid_product_id":   "product_id IS NOT NULL",
+        "valid_warehouse_id": "warehouse_id IS NOT NULL",
+        "non_negative_qty":   "quantity_on_hand >= 0"
+      }
+    },
+    "silver_cdc_apply_changes": {
+      "keys":        ["product_id", "warehouse_id"],
+      "sequence_by": "last_updated",
+      "scd_type":    "1",
+      "except_columns": ["last_updated"]
+    },
+    "silver_transformation_sql": null,
+    "silver_metadata_columns": [
+      {"name": "_silver_load_ts", "expression": "current_timestamp()"},
+      {"name": "_source_system",  "expression": "'kafka_inventory'"}
+    ]
+  }
+]
